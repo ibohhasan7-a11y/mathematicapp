@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathEdu - Aplikasi Belajar Matematika</title>
+    
+    <!-- Menggunakan Tailwind CSS untuk styling yang cepat, modern, dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Quicksand dari Google Fonts untuk kesan bersahabat dan modern (cocok untuk anak SMP) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons untuk Ikon yang modern -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        // Konfigurasi warna kustom Tailwind untuk konsistensi palet
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#3B82F6', // Blue 500
+                        secondary: '#10B981', // Emerald 500
+                        background: '#F0F9FF', // Sky 50
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Transisi halus untuk semua elemen interaktif */
+        * {
+            transition: all 0.2s ease-in-out;
+        }
+        /* Menyembunyikan scrollbar tapi tetap bisa scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-gray-800 antialiased min-h-screen flex flex-col">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-md mx-auto px-4 py-4 flex justify-between items-center md:max-w-3xl">
+            <div class="flex items-center gap-2 text-primary">
+                <i class="ph-fill ph-calculator text-3xl"></i>
+                <h1 class="text-xl font-bold tracking-tight">MathEdu</h1>
+            </div>
+            <!-- Tab Switcher (Simulasi Navigasi) -->
+            <div class="flex bg-gray-100 p-1 rounded-full">
+                <button onclick="switchTab('siswa')" id="btn-siswa" class="px-4 py-1.5 text-sm font-semibold rounded-full bg-white shadow text-primary">Siswa</button>
+                <button onclick="switchTab('guru')" id="btn-guru" class="px-4 py-1.5 text-sm font-semibold rounded-full text-gray-500 hover:text-gray-800">Guru</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow max-w-md mx-auto w-full p-4 md:max-w-3xl md:p-8">
+        
+        <!-- ========================================== -->
+        <!-- HALAMAN BERANDA SISWA -->
+        <!-- ========================================== -->
+        <section id="halaman-siswa" class="block animate-fade-in">
+            <header class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-1">Halo, Sobat Math! 👋</h2>
+                <p class="text-gray-500 text-sm">Pilih materi yang ingin kamu pelajari hari ini.</p>
+            </header>
+
+            <!-- Grid Kartu Materi (Responsif: 1 kolom di HP, 2 kolom di Tablet/Desktop) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="materi-container">
+                <!-- Kartu Materi 1 -->
+                <div class="bg-white p-5 rounded-3xl shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-100 flex flex-col gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-100 text-primary flex items-center justify-center shrink-0">
+                            <i class="ph-fill ph-shapes text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight">Bangun Ruang Sisi Lengkung</h3>
+                            <p class="text-xs text-gray-400 mt-1">Bab 1 • Pak Budi</p>
+                        </div>
+                    </div>
+                    <button class="w-full bg-primary hover:bg-blue-600 text-white font-semibold py-3 px-4 rounded-xl flex items-center justify-center gap-2 mt-auto active:scale-95">
+                        <i class="ph-bold ph-download-simple"></i> Baca / Unduh PDF
+                    </button>
+                </div>
+
+                <!-- Kartu Materi 2 -->
+                <div class="bg-white p-5 rounded-3xl shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-100 flex flex-col gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-500 flex items-center justify-center shrink-0">
+                            <i class="ph-fill ph-chart-bar text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight">Statistika & Peluang</h3>
+                            <p class="text-xs text-gray-400 mt-1">Bab 2 • Bu Siti</p>
+                        </div>
+                    </div>
+                    <button class="w-full bg-primary hover:bg-blue-600 text-white font-semibold py-3 px-4 rounded-xl flex items-center justify-center gap-2 mt-auto active:scale-95">
+                        <i class="ph-bold ph-download-simple"></i> Baca / Unduh PDF
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- HALAMAN UPLOAD GURU / ADMIN -->
+        <!-- ========================================== -->
+        <section id="halaman-guru" class="hidden animate-fade-in">
+            <header class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-1">Ruang Guru 📚</h2>
+                <p class="text-gray-500 text-sm">Unggah materi pelajaran baru untuk siswa.</p>
+            </header>
+
+            <!-- Form Upload -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+                <form id="uploadForm" onsubmit="handleUpload(event)">
+                    
+                    <!-- Input Judul -->
+                    <div class="mb-5">
+                        <label for="judul" class="block text-sm font-bold text-gray-700 mb-2">Judul Materi</label>
+                        <input type="text" id="judul" required placeholder="Contoh: Aljabar Kelas 8" 
+                            class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-blue-100 outline-none placeholder-gray-400">
+                    </div>
+
+                    <!-- Input Kategori/Bab -->
+                    <div class="mb-5">
+                        <label for="kategori" class="block text-sm font-bold text-gray-700 mb-2">Kategori (Opsional)</label>
+                        <select id="kategori" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-blue-100 outline-none bg-white">
+                            <option>Pilih Kategori Ikon</option>
+                            <option value="shapes">Geometri / Bangun Ruang</option>
+                            <option value="calculator">Aljabar / Aritmatika</option>
+                            <option value="chart-bar">Statistika</option>
+                        </select>
+                    </div>
+
+                    <!-- Input File Drag & Drop Style -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">File PDF</label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-2xl p-8 text-center hover:bg-gray-50 hover:border-primary cursor-pointer relative group">
+                            <!-- Input asli disembunyikan secara visual namun tetap bisa diklik -->
+                            <input type="file" id="filePdf" accept="application/pdf" required class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                            
+                            <div class="flex flex-col items-center justify-center gap-2 pointer-events-none">
+                                <div class="w-14 h-14 bg-gray-100 group-hover:bg-blue-100 rounded-full flex items-center justify-center text-gray-400 group-hover:text-primary">
+                                    <i class="ph-fill ph-file-pdf text-3xl"></i>
+                                </div>
+                                <p class="text-sm font-bold text-gray-700">Pilih file PDF</p>
+                                <p class="text-xs text-gray-400">Maks. ukuran 10MB</p>
+                                <p id="fileNameDisplay" class="text-sm font-semibold text-primary mt-2 hidden"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Upload -->
+                    <button type="submit" id="btnUpload" class="w-full bg-secondary hover:bg-emerald-600 text-white font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 active:scale-95">
+                        <i class="ph-bold ph-upload-simple"></i> Unggah Materi Sekarang
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Notifikasi Sederhana -->
+    <div id="notification" class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-lg text-sm font-semibold opacity-0 pointer-events-none transition-opacity duration-300">
+        Berhasil!
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Logika sederhana untuk berpindah tab antara Siswa dan Guru
+        function switchTab(tabName) {
+            const siswaSection = document.getElementById('halaman-siswa');
+            const guruSection = document.getElementById('halaman-guru');
+            const btnSiswa = document.getElementById('btn-siswa');
+            const btnGuru = document.getElementById('btn-guru');
+
+            if (tabName === 'siswa') {
+                // Tampilkan Siswa
+                siswaSection.classList.remove('hidden');
+                guruSection.classList.add('hidden');
+                // Ubah gaya tombol
+                btnSiswa.classList.add('bg-white', 'shadow', 'text-primary');
+                btnSiswa.classList.remove('text-gray-500');
+                btnGuru.classList.remove('bg-white', 'shadow', 'text-primary');
+                btnGuru.classList.add('text-gray-500');
+            } else {
+                // Tampilkan Guru
+                guruSection.classList.remove('hidden');
+                siswaSection.classList.add('hidden');
+                // Ubah gaya tombol
+                btnGuru.classList.add('bg-white', 'shadow', 'text-primary');
+                btnGuru.classList.remove('text-gray-500');
+                btnSiswa.classList.remove('bg-white', 'shadow', 'text-primary');
+                btnSiswa.classList.add('text-gray-500');
+            }
+        }
+
+        // Tampilkan nama file yang dipilih saat Guru memilih file PDF
+        document.getElementById('filePdf').addEventListener('change', function(e) {
+            const fileNameDisplay = document.getElementById('fileNameDisplay');
+            if(this.files.length > 0) {
+                fileNameDisplay.textContent = this.files[0].name;
+                fileNameDisplay.classList.remove('hidden');
+            } else {
+                fileNameDisplay.classList.add('hidden');
+            }
+        });
+
+        // Fungsi Simulasi Upload Form (Di sini nanti kode Firebase Anda berada)
+        function handleUpload(event) {
+            event.preventDefault(); // Mencegah reload halaman
+            
+            const btnUpload = document.getElementById('btnUpload');
+            const originalText = btnUpload.innerHTML;
+            
+            // Ubah tombol jadi loading
+            btnUpload.innerHTML = '<i class="ph-bold ph-spinner animate-spin"></i> Mengunggah...';
+            btnUpload.disabled = true;
+            btnUpload.classList.add('opacity-70');
+
+            /*
+            // ==========================================
+            // KODE FIREBASE (Contoh / Simulasi)
+            // ==========================================
+            const file = document.getElementById('filePdf').files[0];
+            const storageRef = firebase.storage().ref('materi/' + file.name);
+            storageRef.put(file).then(snapshot => {
+                return snapshot.ref.getDownloadURL();
+            }).then(url => {
+                // Simpan metadata (Judul, URL) ke Firestore
+                return firebase.firestore().collection('materi').add({
+                    judul: document.getElementById('judul').value,
+                    url: url,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+            }).then(() => {
+                showNotification("Materi berhasil diunggah!");
+                // Reset form
+            });
+            */
+
+            // Simulasi proses upload 1.5 detik
+            setTimeout(() => {
+                showNotification("Materi Berhasil Diunggah!");
+                
+                // Kembalikan tombol
+                btnUpload.innerHTML = originalText;
+                btnUpload.disabled = false;
+                btnUpload.classList.remove('opacity-70');
+                
+                // Reset form dan nama file
+                document.getElementById('uploadForm').reset();
+                document.getElementById('fileNameDisplay').classList.add('hidden');
+                
+                // Beralih ke halaman siswa untuk melihat hasilnya (opsional)
+                switchTab('siswa');
+            }, 1500);
+        }
+
+        // Fungsi menampilkan notifikasi/toast
+        function showNotification(message) {
+            const notif = document.getElementById('notification');
+            notif.textContent = message;
+            notif.classList.remove('opacity-0');
+            
+            setTimeout(() => {
+                notif.classList.add('opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
